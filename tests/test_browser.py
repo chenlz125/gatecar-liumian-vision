@@ -35,6 +35,11 @@ def test_liumian_browser_workflow(tmp_path):
         runtime.plugins.install(normalize_import(package))
         runtime.plugin_host.rescan()
         assert runtime.plugin_host.enable('liumian-vision')
+        scene=os.environ.get('LIUMIAN_SCENE_PLUGIN_ROOT')
+        if scene:
+            runtime.plugins.install(normalize_import(Path(scene)))
+            runtime.plugin_host.rescan()
+            assert runtime.plugin_host.enable('thread-the-needle')
         browser=p.chromium.launch()
         try:
             page=browser.new_page(viewport={'width':1440,'height':1100},accept_downloads=True)
@@ -47,11 +52,26 @@ def test_liumian_browser_workflow(tmp_path):
                     errors.append(message.text)
             page.on('console',console)
             endpoint=app.kernel.root.get('transport.http').endpoint
-            page.goto(endpoint+'/#settings/services')
-            panel=page.get_by_role('region',name='流眄视觉开发套件')
-            # Contributions are semantic sections; Playwright maps labelled section to region.
+            page.goto(endpoint)
+            launch=page.get_by_role('button',name='流眄视觉',exact=True)
+            launch.wait_for(state='visible',timeout=30000)
+            assert launch.evaluate('(button)=>button.parentElement.matches(".primary-nav")')
+            if scene:
+                lab=page.get_by_role('button',name='场地工作室',exact=True)
+                lab.wait_for(state='visible')
+                assert lab.evaluate('(button)=>button.parentElement.matches(".primary-nav")')
+                lab.click()
+                lab_dialog=page.get_by_role('dialog',name='穿针引线场地工作室',exact=True)
+                playwright.expect(lab_dialog).to_be_visible()
+                lab_dialog.get_by_role('button',name='关闭',exact=True).click()
+            page.screenshot(path=str(output/'liumian-navigation.png'))
+            launch.click()
+            panel=page.get_by_role('dialog',name='流眄视觉开发套件',exact=True)
             panel.wait_for(state='visible',timeout=30000)
-            panel.scroll_into_view_if_needed()
+            page.keyboard.press('Escape')
+            playwright.expect(panel).not_to_be_visible()
+            launch.click()
+            playwright.expect(panel).to_be_visible()
             status=panel.get_by_label('流眄操作结果')
             panel.get_by_label('C 源文件',exact=True).select_option('lm_gatecar.c')
             playwright.expect(panel.locator('.cm-lineNumbers')).to_be_visible()
@@ -102,8 +122,16 @@ def test_liumian_browser_workflow(tmp_path):
             panel.scroll_into_view_if_needed()
             panel.screenshot(path=str(output/'liumian-mobile.png'))
             assert panel.evaluate('(el)=>el.scrollWidth<=el.clientWidth+1')
+            panel.get_by_role('button',name='关闭',exact=True).click()
+            playwright.expect(panel).not_to_be_visible()
+            launch.click()
+            playwright.expect(panel).to_be_visible()
+            with page.expect_download() as reopened:
+                panel.get_by_role('button',name='导出工作区',exact=True).click()
+            assert json.loads(Path(reopened.value.path()).read_text(encoding='utf-8'))==files
             assert errors==[]
             assert runtime.plugin_host.disable('liumian-vision')
             playwright.expect(panel).to_have_count(0,timeout=10000)
+            playwright.expect(launch).to_have_count(0)
             assert app.kernel.root.get('simulation.session').snapshot()['error']==''
         finally:browser.close()

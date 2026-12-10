@@ -14,6 +14,7 @@
 | 参数声明类型、最小/最大/默认值 | 控制器和传感器参数均使用宿主数值参数约束；前端同时检查输入 |
 | 传感器不改变来源、尺寸、时间戳 | `CameraLighting.process` 返回相同采样属性，仅更换 pixels；无全局会话状态 |
 | UI 内存资源表、ES module、`mount(ctx)` | 面板和本地 CodeMirror 均由版本化 UI 资产端点加载 |
+| UI 贡献管理自己的导航入口与窗口 | 顶部「流眄视觉」与场地工作室同级；应用内 dialog 支持关闭/Esc/重开；卸载清理按钮和窗口 |
 | 前端使用 SDK，遵守代际和卸载 | 通过 ctx.get/command 调用；ctx.cleanup 销毁 CodeMirror；SDK 管理事件与订阅 |
 | 不改宿主文件，不混用 V1 filter/panel | 原版宿主在应用启动后安装 ZIP，完成实际网页工作流；不包含补丁或宿主副本 |
 | 来源、许可和测试可追溯 | NOTICE 固定上游 SHA，GPL LICENSE，CodeMirror MIT 声明；CI 固定未改动宿主 SHA |

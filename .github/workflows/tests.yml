@@ -21,11 +21,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: chenlz125/gatecar-thread-the-needle
+          ref: eb19268a9b3350a07e45bdf60de9be883d9c1cb5
+          path: scene
       - run: python -m pip install -r host/requirements-dev.txt
       - run: python -m playwright install --with-deps chromium --only-shell
       - run: python -m pytest plugin/tests -q
         env:
           LIUMIAN_HOST_ROOT: ${{ github.workspace }}/host
+          LIUMIAN_SCENE_PLUGIN_ROOT: ${{ github.workspace }}/scene
       - run: git -C host diff --exit-code
       - uses: actions/upload-artifact@v4
         if: always()

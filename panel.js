@@ -1,7 +1,29 @@
 import {basicSetup, cpp, EditorState, EditorView, indentWithTab, keymap} from './vendor/codemirror.js';
 
 export async function mount(ctx) {
-  const root = ctx.element;
+  const launch=document.createElement('button');
+  launch.type='button';launch.textContent='流眄视觉';
+  launch.setAttribute('aria-haspopup','dialog');
+  const navigation=document.querySelector('.primary-nav');
+  if(navigation){navigation.append(launch);ctx.element.hidden=true;}
+  else ctx.element.append(launch);
+  const dialog=document.createElement('dialog');
+  dialog.setAttribute('aria-label','流眄视觉开发套件');
+  dialog.className='liumian-window';
+  dialog.style.cssText='width:96vw;max-width:1600px;height:92dvh;max-height:96dvh;padding:0;border:1px solid #b8cbd5;border-radius:8px;overflow:hidden;background:white';
+  const bar=document.createElement('header');
+  bar.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;background:#183344;color:white;height:44px;box-sizing:border-box';
+  const heading=document.createElement('strong');heading.textContent='流眄 · 视觉开发台';
+  const close=document.createElement('button');close.type='button';close.textContent='关闭';
+  close.style.cssText='padding:2px 12px;background:white;color:#183344;border:1px solid #b8cbd5;border-radius:4px';
+  bar.append(heading,close);
+  const root=document.createElement('div');
+  root.style.cssText='height:calc(100% - 44px);overflow:auto;padding:16px;box-sizing:border-box';
+  dialog.append(bar,root);document.body.append(dialog);
+  let editorView;
+  ctx.listen(launch,'click',()=>{if(!dialog.open)dialog.showModal();editorView?.requestMeasure();});
+  ctx.listen(close,'click',()=>dialog.close());
+  ctx.cleanup(()=>{if(dialog.open)dialog.close();launch.remove();dialog.remove();});
   root.classList.add('liumian-panel');
   const style = document.createElement('style');
   style.textContent = `
@@ -63,7 +85,6 @@ export async function mount(ctx) {
   root.append(style,title,layout,status);
 
   let files=structuredClone(TEMPLATE),current='code/camera.c',disposed=false;
-  let editorView;
   const editorStates=new Map();
   const draftKey='gatecar-liumian-workspace-v1';
   const remember=()=>{const file=files.find(f=>f.path===current);if(file&&editorView)file.text=editorView.state.doc.toString();try{localStorage.setItem(draftKey,JSON.stringify(files));}catch{}};

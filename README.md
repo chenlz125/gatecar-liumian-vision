@@ -33,7 +33,7 @@ C 光照适配和验证测试。代码编辑器直接复用 GateCar 已有的 Co
 
 1. 打开 GateCar「插件市场 → 安装插件」，粘贴本仓库地址或选择本插件 ZIP。
 2. 到「插件管理」启用 `liumian-vision`。
-3. 打开「设置 → 服务与执行链」，页面下方找到「流眄 · 视觉开发台」。
+3. 点击 APP 顶部主导航的「流眄视觉」，与「场地工作室」处于同一级。开发台在 APP 内打开，可按 Esc 或「关闭」返回仿真；关闭后再次打开会保留本次编辑状态。
 4. 点击「编译载入并复位」，再点「单步查看」。回到「仿真」即可运行已载入的用户代码。
 5. 修改曝光、光斑或反光参数后，点击「应用光照并复位」。右图显示实际交给 C 算法的处理后图像。
 
@@ -65,7 +65,7 @@ C 光照适配和验证测试。代码编辑器直接复用 GateCar 已有的 Co
 
 | 项目 | 声明 |
 | --- | --- |
-| 插件清单 | `gatecar.plugin.v2`；插件版本 `1.1.0`；`requires.kernel >=2.0.0` |
+| 插件清单 | `gatecar.plugin.v2`；插件版本 `1.1.1`；`requires.kernel >=2.0.0` |
 | 控制器 | `controller.liumian@1.0.0`，描述符 `gatecar.controller.v1`，标准 workspace 源码 |
 | 传感器处理器 | `sensor.liumian-lighting@1.0.0`，描述符 `gatecar.sensor.processor.v1`，保留原 Python 光照函数 |
 | 界面 | `ui.panel.liumian@1.0.0`，描述符 `gatecar.ui.v1`，ES module `mount(context)` |
