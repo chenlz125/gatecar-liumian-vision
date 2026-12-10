@@ -1,0 +1,14 @@
+{
+  "schema": "gatecar.plugin.v2",
+  "id": "liumian-vision",
+  "name": "流眄视觉开发套件",
+  "version": "1.1.0",
+  "entry": "entry.py",
+  "requires": {"kernel": ">=2.0.0"},
+  "provides": [
+    {"name": "controller.liumian", "version": "1.0.0"},
+    {"name": "sensor.liumian-lighting", "version": "1.0.0"},
+    {"name": "ui.panel.liumian", "version": "1.0.0"}
+  ],
+  "inject": []
+}

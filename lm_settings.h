@@ -1,0 +1,61 @@
+/* GateCar adapter settings. The algorithm stays in code/. GPL-3.0. */
+#ifndef LM_SETTINGS_H
+#define LM_SETTINGS_H
+#if defined(__has_include)
+#  if __has_include("gatecar_plugin_parameters.h")
+#    include "gatecar_plugin_parameters.h"
+#  endif
+#endif
+#ifndef GATECAR_PARAM_USE_PERSPECTIVE
+#define GATECAR_PARAM_USE_PERSPECTIVE 0
+#endif
+#ifndef GATECAR_PARAM_SPEED_M_S
+#define GATECAR_PARAM_SPEED_M_S 0.25
+#endif
+#ifndef GATECAR_PARAM_GAIN
+#define GATECAR_PARAM_GAIN 1.0
+#endif
+/* Same defaults as upstream image_editor.py PARAM_SPECS. */
+#ifndef GATECAR_PARAM_EXPOSURE
+#define GATECAR_PARAM_EXPOSURE 1.0
+#endif
+#ifndef GATECAR_PARAM_CONTRAST
+#define GATECAR_PARAM_CONTRAST 1.0
+#endif
+#ifndef GATECAR_PARAM_POINT_INTENSITY
+#define GATECAR_PARAM_POINT_INTENSITY 0.0
+#endif
+#ifndef GATECAR_PARAM_LINE_INTENSITY
+#define GATECAR_PARAM_LINE_INTENSITY 0.0
+#endif
+#ifndef GATECAR_PARAM_POINT_X
+#define GATECAR_PARAM_POINT_X 0.0
+#endif
+#ifndef GATECAR_PARAM_POINT_Y
+#define GATECAR_PARAM_POINT_Y -0.3
+#endif
+#ifndef GATECAR_PARAM_POINT_RADIUS
+#define GATECAR_PARAM_POINT_RADIUS 0.45
+#endif
+#ifndef GATECAR_PARAM_POINT_POWER
+#define GATECAR_PARAM_POINT_POWER 2.0
+#endif
+#ifndef GATECAR_PARAM_LINE_ANGLE
+#define GATECAR_PARAM_LINE_ANGLE 45.0
+#endif
+#ifndef GATECAR_PARAM_LINE_OFFSET
+#define GATECAR_PARAM_LINE_OFFSET 0.0
+#endif
+#ifndef GATECAR_PARAM_LINE_WIDTH
+#define GATECAR_PARAM_LINE_WIDTH 0.15
+#endif
+#ifndef GATECAR_PARAM_LINE_POWER
+#define GATECAR_PARAM_LINE_POWER 2.0
+#endif
+#ifndef GATECAR_PARAM_PREVIEW_BINARY
+#define GATECAR_PARAM_PREVIEW_BINARY 0
+#endif
+#define LM_USE_PERSPECTIVE GATECAR_PARAM_USE_PERSPECTIVE
+#define LM_SPEED_M_S GATECAR_PARAM_SPEED_M_S
+#define LM_GAIN GATECAR_PARAM_GAIN
+#endif
