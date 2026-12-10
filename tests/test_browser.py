@@ -29,7 +29,7 @@ def test_liumian_browser_workflow(tmp_path):
         plugin=PACKAGE
         with zipfile.ZipFile(package,'w',zipfile.ZIP_DEFLATED) as archive:
             for path in plugin.rglob('*'):
-                if path.is_file() and '__pycache__' not in path.parts:
+                if path.is_file() and not {'.git','.pytest_cache','__pycache__','work','build','dist'}.intersection(path.relative_to(plugin).parts):
                     archive.write(path,path.relative_to(plugin).as_posix())
         runtime=app.kernel.root.get('application.workbench').plugins
         runtime.plugins.install(normalize_import(package))
