@@ -6,7 +6,7 @@
 原项目：[maomao23314/22_smart_car_SCUT_vision](https://github.com/maomao23314/22_smart_car_SCUT_vision)。
 原作者：**华工智能车队视觉组**；逆透视代码保留苏琦尧的原始署名。
 本仓库由 **chenlz125** 维护 GateCar 适配部分，不代表上游官方发布或背书。
-许可为 **GPL-3.0**；全部来源、固定版本与修改记录见 [NOTICE.md](NOTICE.md)。
+本插件及自有适配代码采用 [GNU GPL 第 3 版](LICENSE)（`GPL-3.0-only`）。上游代码、第三方组件的许可和修改记录见 [NOTICE.md](NOTICE.md)。
 
 ![流眄视觉开发台：相机、光照测试、C/C++ 语法高亮与编译](docs/preview.png)
 
